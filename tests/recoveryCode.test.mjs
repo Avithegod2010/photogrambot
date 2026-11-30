@@ -35,7 +35,7 @@ check("encoding is deterministic and round-trips normalisation", () => {
 });
 
 check("Crockford confusions are accepted", () => {
-  const key = "0123-4567-89AB-CDEF-GHJK-MNPQ-RSTV-WXYZ";
+  const key = "0123-4567-89AB-CDEF-GHJK-MNPQ-RSTV-WXYZ"; // gitleaks:allow - format fixture, not a credential
   assert.equal(isRecoveryKey(key), true);
   // O -> 0, I/L -> 1, U -> V
   const confused = key.replace(/0/g, "O").replace(/1/g, "I").replace(/V/g, "U");

@@ -1,0 +1,3 @@
+# Reviewed false positive - see SECURITY-SCANNING.md.
+# Recovery-key format fixture; the string is not a credential.
+7c512fcb100457e662f7d83a162794bd7990291d:tests/recoveryCode.test.mjs:generic-api-key:38
