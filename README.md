@@ -6,12 +6,12 @@
 
 <p><strong><a href="https://github.com/Avithegod2010/photogrambot/releases/download/v1.4.0-preview.1/photogrambot-1.4.0-preview-resigned.apk">⬇️ Download preview APK</a></strong> · <a href="#in-app-setup">🤖 Set up your bot</a> · <a href="https://github.com/Avithegod2010/photogrambot/releases/tag/v1.4.0-preview.1">Preview release notes</a></p>
 
+<p><sub>Android preview · v1.4.0-preview.1 · debug-signed, not a stable release</sub></p>
+
 <picture>
   <source media="(prefers-reduced-motion: reduce)" srcset="readme-hero.png" />
   <img src="readme-hero.gif" width="820" alt="An illustration of photos moving from a phone via a bot to a locked Telegram channel" />
 </picture>
-
-<p><sub>Android · v1.4.0-preview.1</sub></p>
 
 </div>
 
@@ -24,7 +24,7 @@
 1. Create a bot with [@BotFather](https://t.me/BotFather) and create a **private Telegram channel** you control.
 2. Add the bot to the channel as an admin with permission to post messages.
 3. In PhotogramBot, paste the bot token and tap **Verify**. Choose the detected channel or enter its channel ID.
-4. Start a backup. Once an item appears in the archive, open it and use **Save** to try restoring the original.
+4. Try one disposable photo first. Back it up, then open its archive entry and tap **Save**. Open the restored file and compare it with the photo you started with. A thumbnail alone does not confirm that you can retrieve the original.
 
 > [!NOTE]
 > The preview APK uses a debug signing key. Check the [release notes](https://github.com/Avithegod2010/photogrambot/releases/tag/v1.4.0-preview.1) before installing over an existing build.
