@@ -1665,7 +1665,7 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
         <Card theme={theme}>
           <ToggleRow
             title="Screenshot sunset"
-            subtitle="In Free up space, highlight screenshots older than 30 days so old clutter is one tap to clear. Uses the automatic screenshot tagging."
+            subtitle="In Free up space, highlight screenshots older than 30 days using automatic screenshot tags."
             value={prefs.screenshotSunset}
             onChange={(v) => void update({ screenshotSunset: v })}
             theme={theme}
@@ -1704,7 +1704,7 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
                 Free up space
               </Text>
               <Text style={{ color: theme.colors.onSurfaceVariant, fontSize: 12.5, marginTop: 2 }}>
-                Delete local copies of photos that are safely backed up to your channel
+                Preview copies on this device. Removing them here is paused.
               </Text>
             </View>
             <Text style={{ color: theme.colors.onSurfaceVariant }}>›</Text>

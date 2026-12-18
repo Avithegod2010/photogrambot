@@ -32,8 +32,8 @@ or transmit your data to any first-party server.
   requested at the point of use and can be revoked from system settings.
 - **Your rights.** Uninstalling the app removes its local index. The cloud copy
   in your Telegram channel remains until you delete it there. The app's
-  "Free up space" and trash features let you manage what stays on the device
-  versus in the channel.
+  "Free up space" screen previews local copies. Removal from this screen is
+  paused while full-original verification is unavailable.
 - **Children.** Not directed at children; not knowingly used to collect data
   from anyone under 13.
 
