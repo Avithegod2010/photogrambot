@@ -583,7 +583,7 @@ export function MaintenanceScreen({ navigation }: { navigation: any }) {
                     Free up space
                   </Text>
                   <Text style={{ color: theme.colors.onSurfaceVariant, fontSize: 12.5, marginTop: 2 }}>
-                    Delete local copies of photos that are safely backed up
+                    Preview copies on this device. Removing them here is paused.
                   </Text>
                 </View>
                 <Text style={{ color: theme.colors.onSurfaceVariant }}>›</Text>
