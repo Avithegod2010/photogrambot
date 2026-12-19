@@ -4,6 +4,7 @@ import {
   LANGUAGES,
   isRTLLanguage,
   resolveLanguage,
+  systemLanguage,
   t,
 } from "../src/lib/i18n.ts";
 
@@ -42,7 +43,7 @@ check("interpolation replaces named variables", () => {
 check("Arabic is the only RTL language and system resolves safely", () => {
   assert.equal(isRTLLanguage("ar"), true);
   assert.equal(isRTLLanguage("en"), false);
-  assert.ok(["en", "hi", "ml", "de", "es", "ar"].includes(resolveLanguage("system")));
+  assert.ok(LANGUAGES.filter((l) => l.key !== "system").some((l) => l.key === resolveLanguage("system")));
   assert.equal(resolveLanguage("ml"), "ml");
 });
 
@@ -50,6 +51,28 @@ check("missing translations fall back to English per key", () => {
   // viewer.compare is translated everywhere we ship; a deliberately absent
   // key must still fall back rather than render the key.
   assert.equal(t("gallery.days", "ar"), "أيام");
+});
+
+check("Brazilian Portuguese is selectable, uses LTR and preserves interpolation", () => {
+  assert.ok(LANGUAGES.some((l) => l.key === "pt-BR" && l.native === "Português (Brasil)"));
+  assert.equal(isRTLLanguage("pt-BR"), false);
+  assert.equal(t("tabs.settings", "pt-BR"), "Configurações");
+  assert.equal(t("common.selected", "pt-BR", { n: "3" }), "Itens selecionados: 3");
+});
+
+check("System distinguishes Brazilian Portuguese from other variants", () => {
+  const DateTimeFormat = Intl.DateTimeFormat;
+  const withLocale = (locale) => {
+    Intl.DateTimeFormat = () => ({ resolvedOptions: () => ({ locale }) });
+    return systemLanguage();
+  };
+  try {
+    for (const tag of ["pt-BR", "pt_BR", "pt-Latn-BR", "pt-BR-u-nu-latn"]) assert.equal(withLocale(tag), "pt-BR", tag);
+    for (const tag of ["pt", "pt-PT", "pt-AO"]) assert.equal(withLocale(tag), "en", tag);
+    assert.equal(withLocale("es-MX"), "es");
+  } finally {
+    Intl.DateTimeFormat = DateTimeFormat;
+  }
 });
 
 console.log(`\n${passed} checks passed`);
