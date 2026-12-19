@@ -6,7 +6,7 @@
 // RTL: Arabic sets I18nManager.forceRTL on the next launch (Android requires a
 // restart to re-lay-out native views).
 
-export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar";
+export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar" | "zh-Hans";
 
 export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] = [
   { key: "system", label: "System", native: "System" },
@@ -16,6 +16,7 @@ export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] =
   { key: "de", label: "German", native: "Deutsch" },
   { key: "es", label: "Spanish", native: "Español" },
   { key: "ar", label: "Arabic", native: "العربية" },
+  { key: "zh-Hans", label: "Simplified Chinese", native: "简体中文" },
 ];
 
 export function isRTLLanguage(lang: string): boolean {
@@ -26,7 +27,8 @@ export function systemLanguage(): LanguageCode {
   try {
     const locale =
       (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale ?? "en";
-    const base = String(locale).split("-")[0].toLowerCase();
+    const [base, qualifier] = String(locale).toLowerCase().split(/[-_]/);
+    if (base === "zh" && (qualifier === undefined || ["hans", "cn", "sg", "my", "u", "x"].includes(qualifier))) return "zh-Hans";
     if (["en", "hi", "ml", "de", "es", "ar"].includes(base)) return base as LanguageCode;
   } catch {}
   return "en";
@@ -388,7 +390,71 @@ const ar: Dict = {
   "viewer.slideshow": "عرض شرائح",
 };
 
-const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar };
+const zhHans: Dict = {
+  "tabs.gallery": "图库",
+  "tabs.cloud": "云端",
+  "tabs.collections": "收藏集",
+  "tabs.settings": "设置",
+  "common.search": "搜索照片",
+  "common.cancel": "取消",
+  "common.save": "保存",
+  "common.delete": "删除",
+  "common.close": "关闭",
+  "common.done": "完成",
+  "common.share": "分享",
+  "common.favorite": "收藏",
+  "common.backup": "备份",
+  "common.trash": "回收站",
+  "common.all": "全部",
+  "common.invert": "反选",
+  "common.photos": "张照片",
+  "common.albums": "相册",
+  "common.favorites": "收藏夹",
+  "common.retry": "重试",
+  "common.restore": "恢复",
+  "gallery.days": "按天",
+  "gallery.months": "按月",
+  "gallery.years": "按年",
+  "gallery.noPhotos": "还没有照片",
+  "gallery.nothingHere": "这里暂时没有内容",
+  "gallery.backingUp": "正在备份",
+  "collections.smart": "智能收藏集",
+  "collections.trips": "旅行与活动",
+  "collections.yourAlbums": "你的相册",
+  "collections.bestOf": "精选",
+  "collections.ask": "问问你的照片",
+  "settings.bot": "机器人配置",
+  "settings.backup": "备份与同步",
+  "settings.ai": "AI 图片说明（Gemini）",
+  "settings.folders": "文件夹同步",
+  "settings.appearance": "外观",
+  "settings.captions": "频道图片说明",
+  "settings.onDeviceAi": "设备端 AI",
+  "settings.notifications": "通知",
+  "settings.privacy": "隐私与安全",
+  "settings.diagnostics": "诊断",
+  "settings.maintenance": "维护",
+  "settings.database": "数据库",
+  "settings.storage": "存储空间",
+  "settings.about": "关于",
+  "settings.language": "语言",
+  "lock.locked": "{app} 已锁定",
+  "lock.wrongPin": "PIN 码错误",
+  "lock.unlock": "解锁",
+  "viewer.save": "保存",
+  "viewer.info": "详情",
+  "viewer.compare": "比较",
+  "viewer.slideshow": "幻灯片播放",
+  "gallery.emptyBody": "开启自动同步后，新照片将自动备份。你也可以从任意应用将照片分享至 {app}。",
+  "gallery.emptyLocalBody": "此设备上的照片会显示在这里。启用自动同步后，新照片将自动备份。",
+  "gallery.openBackupSettings": "打开备份设置",
+  "common.selected": "已选中 {n} 项",
+  "common.moreActions": "更多选择操作",
+  "common.selectAll": "全选",
+  "common.clearSearch": "清除搜索"
+};
+
+const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar, "zh-Hans": zhHans };
 
 export function t(key: string, lang: string, vars?: Record<string, string>): string {
   const resolved = resolveLanguage(lang);
