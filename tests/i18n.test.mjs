@@ -42,7 +42,7 @@ check("interpolation replaces named variables", () => {
 check("Arabic is the only RTL language and system resolves safely", () => {
   assert.equal(isRTLLanguage("ar"), true);
   assert.equal(isRTLLanguage("en"), false);
-  assert.ok(["en", "hi", "ml", "de", "es", "ar"].includes(resolveLanguage("system")));
+  assert.ok(["en", "hi", "ml", "de", "es", "ar", "bn"].includes(resolveLanguage("system")));
   assert.equal(resolveLanguage("ml"), "ml");
 });
 
@@ -50,6 +50,20 @@ check("missing translations fall back to English per key", () => {
   // viewer.compare is translated everywhere we ship; a deliberately absent
   // key must still fall back rather than render the key.
   assert.equal(t("gallery.days", "ar"), "أيام");
+});
+
+check("Bengali is selectable and interpolates named values", () => {
+  assert.equal(LANGUAGES.find((l) => l.key === "bn")?.native, "বাংলা");
+  assert.equal(t("tabs.gallery", "bn"), "গ্যালারি");
+  assert.equal(t("lock.locked", "bn", { app: "PhotogramBot" }), "PhotogramBot লক করা আছে");
+  assert.equal(isRTLLanguage("bn"), false);
+  const saved = Intl.DateTimeFormat;
+  try {
+    Intl.DateTimeFormat = () => ({ resolvedOptions: () => ({ locale: "bn-BD" }) });
+    assert.equal(resolveLanguage("system"), "bn");
+  } finally {
+    Intl.DateTimeFormat = saved;
+  }
 });
 
 console.log(`\n${passed} checks passed`);

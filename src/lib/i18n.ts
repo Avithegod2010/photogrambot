@@ -6,7 +6,7 @@
 // RTL: Arabic sets I18nManager.forceRTL on the next launch (Android requires a
 // restart to re-lay-out native views).
 
-export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar";
+export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar" | "bn";
 
 export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] = [
   { key: "system", label: "System", native: "System" },
@@ -16,6 +16,7 @@ export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] =
   { key: "de", label: "German", native: "Deutsch" },
   { key: "es", label: "Spanish", native: "Español" },
   { key: "ar", label: "Arabic", native: "العربية" },
+  { key: "bn", label: "Bengali", native: "বাংলা" },
 ];
 
 export function isRTLLanguage(lang: string): boolean {
@@ -27,7 +28,7 @@ export function systemLanguage(): LanguageCode {
     const locale =
       (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale ?? "en";
     const base = String(locale).split("-")[0].toLowerCase();
-    if (["en", "hi", "ml", "de", "es", "ar"].includes(base)) return base as LanguageCode;
+    if (["en", "hi", "ml", "de", "es", "ar", "bn"].includes(base)) return base as LanguageCode;
   } catch {}
   return "en";
 }
@@ -388,7 +389,71 @@ const ar: Dict = {
   "viewer.slideshow": "عرض شرائح",
 };
 
-const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar };
+const bn: Dict = {
+  "tabs.gallery": "গ্যালারি",
+  "tabs.cloud": "ক্লাউড",
+  "tabs.collections": "সংগ্রহ",
+  "tabs.settings": "সেটিংস",
+  "common.search": "ছবি খুঁজুন",
+  "common.cancel": "বাতিল",
+  "common.save": "সংরক্ষণ",
+  "common.delete": "মুছুন",
+  "common.close": "বন্ধ করুন",
+  "common.done": "সম্পন্ন",
+  "common.share": "শেয়ার করুন",
+  "common.favorite": "পছন্দের",
+  "common.backup": "ব্যাকআপ নিন",
+  "common.trash": "ট্র্যাশ",
+  "common.all": "সব",
+  "common.invert": "নির্বাচন উল্টান",
+  "common.photos": "ছবি",
+  "common.albums": "অ্যালবাম",
+  "common.favorites": "পছন্দের তালিকা",
+  "common.retry": "আবার চেষ্টা করুন",
+  "common.restore": "পুনরুদ্ধার করুন",
+  "gallery.days": "দিন",
+  "gallery.months": "মাস",
+  "gallery.years": "বছর",
+  "gallery.noPhotos": "এখনও কোনো ছবি নেই",
+  "gallery.nothingHere": "এখানে এখনও কিছু নেই",
+  "gallery.backingUp": "ব্যাকআপ নেওয়া হচ্ছে",
+  "collections.smart": "স্মার্ট সংগ্রহ",
+  "collections.trips": "ভ্রমণ ও অনুষ্ঠান",
+  "collections.yourAlbums": "আপনার অ্যালবাম",
+  "collections.bestOf": "সেরা ছবিগুলো",
+  "collections.ask": "আপনার ছবি সম্পর্কে প্রশ্ন করুন",
+  "settings.bot": "বট কনফিগারেশন",
+  "settings.backup": "ব্যাকআপ ও সিঙ্ক",
+  "settings.ai": "এআই দিয়ে ক্যাপশন (Gemini)",
+  "settings.folders": "ফোল্ডার সিঙ্ক",
+  "settings.appearance": "চেহারা",
+  "settings.captions": "চ্যানেলের ক্যাপশন",
+  "settings.onDeviceAi": "ডিভাইসেই চলা এআই",
+  "settings.notifications": "বিজ্ঞপ্তি",
+  "settings.privacy": "গোপনীয়তা ও নিরাপত্তা",
+  "settings.diagnostics": "ডায়াগনস্টিকস",
+  "settings.maintenance": "রক্ষণাবেক্ষণ",
+  "settings.database": "ডেটাবেস",
+  "settings.storage": "স্টোরেজ",
+  "settings.about": "সম্পর্কে",
+  "settings.language": "ভাষা",
+  "lock.locked": "{app} লক করা আছে",
+  "lock.wrongPin": "পিন ভুল",
+  "lock.unlock": "লক খুলুন",
+  "viewer.save": "সংরক্ষণ",
+  "viewer.info": "তথ্য",
+  "viewer.compare": "তুলনা করুন",
+  "viewer.slideshow": "স্লাইডশো",
+  "gallery.emptyBody": "স্বয়ংক্রিয় সিঙ্ক চালু থাকলে নতুন ছবির ব্যাকআপ নিজে থেকেই নেওয়া হয়। চাইলে যেকোনো অ্যাপ থেকে {app}-এ ছবি শেয়ার করতে পারেন।",
+  "gallery.emptyLocalBody": "এই ডিভাইসের ছবিগুলো এখানে দেখা যায়। স্বয়ংক্রিয় সিঙ্ক চালু থাকলে নতুন ছবির ব্যাকআপ নিজে থেকেই নেওয়া হয়।",
+  "gallery.openBackupSettings": "ব্যাকআপ সেটিংস খুলুন",
+  "common.selected": "{n}টি নির্বাচিত",
+  "common.moreActions": "নির্বাচনের জন্য আরও কাজ",
+  "common.selectAll": "সব নির্বাচন করুন",
+  "common.clearSearch": "অনুসন্ধান মুছুন",
+};
+
+const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar, bn };
 
 export function t(key: string, lang: string, vars?: Record<string, string>): string {
   const resolved = resolveLanguage(lang);
