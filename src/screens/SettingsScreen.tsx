@@ -1050,7 +1050,7 @@ export function SettingsScreen({ navigation }: { navigation: any }) {
           />
           <Text style={{ color: theme.colors.onSurfaceVariant, fontSize: 11.5, marginTop: 4 }}>
             Chrome and common actions are translated; long explanatory text falls back to
-            English. Arabic switches the layout to RTL after a restart.
+            English. Arabic and Urdu switch the layout to RTL after a restart.
           </Text>
 
           <View style={styles.divider} />
