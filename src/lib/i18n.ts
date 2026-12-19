@@ -6,7 +6,7 @@
 // RTL: Arabic sets I18nManager.forceRTL on the next launch (Android requires a
 // restart to re-lay-out native views).
 
-export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar";
+export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar" | "fr";
 
 export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] = [
   { key: "system", label: "System", native: "System" },
@@ -16,6 +16,7 @@ export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] =
   { key: "de", label: "German", native: "Deutsch" },
   { key: "es", label: "Spanish", native: "Español" },
   { key: "ar", label: "Arabic", native: "العربية" },
+  { key: "fr", label: "French", native: "Français" },
 ];
 
 export function isRTLLanguage(lang: string): boolean {
@@ -27,7 +28,7 @@ export function systemLanguage(): LanguageCode {
     const locale =
       (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale ?? "en";
     const base = String(locale).split("-")[0].toLowerCase();
-    if (["en", "hi", "ml", "de", "es", "ar"].includes(base)) return base as LanguageCode;
+    if (["en", "hi", "ml", "de", "es", "ar", "fr"].includes(base)) return base as LanguageCode;
   } catch {}
   return "en";
 }
@@ -388,7 +389,71 @@ const ar: Dict = {
   "viewer.slideshow": "عرض شرائح",
 };
 
-const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar };
+const fr: Dict = {
+  "tabs.gallery": "Galerie",
+  "tabs.cloud": "Cloud",
+  "tabs.collections": "Collections",
+  "tabs.settings": "Paramètres",
+  "common.search": "Rechercher des photos",
+  "common.cancel": "Annuler",
+  "common.save": "Enregistrer",
+  "common.delete": "Supprimer",
+  "common.close": "Fermer",
+  "common.done": "Terminé",
+  "common.share": "Partager",
+  "common.favorite": "Favori",
+  "common.backup": "Sauvegarder",
+  "common.trash": "Corbeille",
+  "common.all": "Tout",
+  "common.invert": "Inverser",
+  "common.photos": "photos",
+  "common.albums": "Albums",
+  "common.favorites": "Favoris",
+  "common.retry": "Réessayer",
+  "common.restore": "Restaurer",
+  "gallery.days": "Jours",
+  "gallery.months": "Mois",
+  "gallery.years": "Années",
+  "gallery.noPhotos": "Aucune photo pour l’instant",
+  "gallery.nothingHere": "Rien ici pour l’instant",
+  "gallery.backingUp": "Sauvegarde en cours",
+  "collections.smart": "Collections intelligentes",
+  "collections.trips": "Voyages et événements",
+  "collections.yourAlbums": "Vos albums",
+  "collections.bestOf": "Le meilleur de",
+  "collections.ask": "Interroger vos photos",
+  "settings.bot": "Configuration du bot",
+  "settings.backup": "Sauvegarde et synchronisation",
+  "settings.ai": "Légendes avec l’IA (Gemini)",
+  "settings.folders": "Synchronisation des dossiers",
+  "settings.appearance": "Apparence",
+  "settings.captions": "Légendes du canal",
+  "settings.onDeviceAi": "IA sur l’appareil",
+  "settings.notifications": "Notifications",
+  "settings.privacy": "Confidentialité et sécurité",
+  "settings.diagnostics": "Diagnostics",
+  "settings.maintenance": "Maintenance",
+  "settings.database": "Base de données",
+  "settings.storage": "Stockage",
+  "settings.about": "À propos",
+  "settings.language": "Langue",
+  "lock.locked": "{app} est verrouillé",
+  "lock.wrongPin": "Code PIN incorrect",
+  "lock.unlock": "Déverrouiller",
+  "viewer.save": "Enregistrer",
+  "viewer.info": "Informations",
+  "viewer.compare": "Comparer",
+  "viewer.slideshow": "Diaporama",
+  "gallery.emptyBody": "Les nouvelles photos sont sauvegardées automatiquement si la synchronisation automatique est activée. Vous pouvez aussi partager des photos vers {app} depuis n’importe quelle application.",
+  "gallery.emptyLocalBody": "Les photos de cet appareil apparaissent ici. Les nouvelles photos sont sauvegardées automatiquement si la synchronisation automatique est activée.",
+  "gallery.openBackupSettings": "Ouvrir les paramètres de sauvegarde",
+  "common.selected": "{n} sélectionnés",
+  "common.moreActions": "Autres actions sur la sélection",
+  "common.selectAll": "Tout sélectionner",
+  "common.clearSearch": "Effacer la recherche",
+};
+
+const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar, fr };
 
 export function t(key: string, lang: string, vars?: Record<string, string>): string {
   const resolved = resolveLanguage(lang);
