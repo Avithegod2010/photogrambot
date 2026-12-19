@@ -6,7 +6,7 @@
 // RTL: Arabic sets I18nManager.forceRTL on the next launch (Android requires a
 // restart to re-lay-out native views).
 
-export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar";
+export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar" | "id";
 
 export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] = [
   { key: "system", label: "System", native: "System" },
@@ -16,6 +16,7 @@ export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] =
   { key: "de", label: "German", native: "Deutsch" },
   { key: "es", label: "Spanish", native: "Español" },
   { key: "ar", label: "Arabic", native: "العربية" },
+  { key: "id", label: "Indonesian", native: "Bahasa Indonesia" },
 ];
 
 export function isRTLLanguage(lang: string): boolean {
@@ -27,7 +28,7 @@ export function systemLanguage(): LanguageCode {
     const locale =
       (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale ?? "en";
     const base = String(locale).split("-")[0].toLowerCase();
-    if (["en", "hi", "ml", "de", "es", "ar"].includes(base)) return base as LanguageCode;
+    if (["en", "hi", "ml", "de", "es", "ar", "id"].includes(base)) return base as LanguageCode;
   } catch {}
   return "en";
 }
@@ -388,7 +389,71 @@ const ar: Dict = {
   "viewer.slideshow": "عرض شرائح",
 };
 
-const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar };
+const id: Dict = {
+  "tabs.gallery": "Galeri",
+  "tabs.cloud": "Cloud",
+  "tabs.collections": "Koleksi",
+  "tabs.settings": "Setelan",
+  "common.search": "Cari foto",
+  "common.cancel": "Batal",
+  "common.save": "Simpan",
+  "common.delete": "Hapus",
+  "common.close": "Tutup",
+  "common.done": "Selesai",
+  "common.share": "Bagikan",
+  "common.favorite": "Favorit",
+  "common.backup": "Cadangkan",
+  "common.trash": "Sampah",
+  "common.all": "Semua",
+  "common.invert": "Balik pilihan",
+  "common.photos": "foto",
+  "common.albums": "Album",
+  "common.favorites": "Favorit",
+  "common.retry": "Coba lagi",
+  "common.restore": "Pulihkan",
+  "gallery.days": "Hari",
+  "gallery.months": "Bulan",
+  "gallery.years": "Tahun",
+  "gallery.noPhotos": "Belum ada foto",
+  "gallery.nothingHere": "Belum ada apa pun di sini",
+  "gallery.backingUp": "Sedang mencadangkan",
+  "collections.smart": "Koleksi pintar",
+  "collections.trips": "Perjalanan dan acara",
+  "collections.yourAlbums": "Album Anda",
+  "collections.bestOf": "Pilihan terbaik",
+  "collections.ask": "Tanyakan tentang foto Anda",
+  "settings.bot": "Konfigurasi bot",
+  "settings.backup": "Pencadangan dan sinkronisasi",
+  "settings.ai": "Keterangan dengan AI (Gemini)",
+  "settings.folders": "Sinkronisasi folder",
+  "settings.appearance": "Tampilan",
+  "settings.captions": "Keterangan di kanal",
+  "settings.onDeviceAi": "AI di perangkat",
+  "settings.notifications": "Notifikasi",
+  "settings.privacy": "Privasi dan keamanan",
+  "settings.diagnostics": "Diagnostik",
+  "settings.maintenance": "Pemeliharaan",
+  "settings.database": "Basis data",
+  "settings.storage": "Penyimpanan",
+  "settings.about": "Tentang",
+  "settings.language": "Bahasa",
+  "lock.locked": "{app} terkunci",
+  "lock.wrongPin": "PIN salah",
+  "lock.unlock": "Buka kunci",
+  "viewer.save": "Simpan",
+  "viewer.info": "Info",
+  "viewer.compare": "Bandingkan",
+  "viewer.slideshow": "Tayangan slide",
+  "gallery.emptyBody": "Foto baru otomatis dicadangkan saat Sinkronisasi otomatis aktif. Anda juga dapat membagikan foto ke {app} dari aplikasi apa pun.",
+  "gallery.emptyLocalBody": "Foto dari perangkat ini ditampilkan di sini. Foto baru otomatis dicadangkan saat Sinkronisasi otomatis aktif.",
+  "gallery.openBackupSettings": "Buka setelan pencadangan",
+  "common.selected": "{n} dipilih",
+  "common.moreActions": "Tindakan lain untuk pilihan",
+  "common.selectAll": "Pilih semua",
+  "common.clearSearch": "Hapus pencarian",
+};
+
+const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar, id };
 
 export function t(key: string, lang: string, vars?: Record<string, string>): string {
   const resolved = resolveLanguage(lang);
