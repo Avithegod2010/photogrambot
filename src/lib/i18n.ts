@@ -3,10 +3,10 @@
 // common actions) is translated; long explanatory sentences stay English for
 // now and can be added key-by-key without touching components.
 //
-// RTL: Arabic sets I18nManager.forceRTL on the next launch (Android requires a
+// RTL: Arabic and Urdu set I18nManager.forceRTL on the next launch (Android requires a
 // restart to re-lay-out native views).
 
-export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar";
+export type LanguageCode = "system" | "en" | "hi" | "ml" | "de" | "es" | "ar" | "ur";
 
 export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] = [
   { key: "system", label: "System", native: "System" },
@@ -16,18 +16,19 @@ export const LANGUAGES: { key: LanguageCode; label: string; native: string }[] =
   { key: "de", label: "German", native: "Deutsch" },
   { key: "es", label: "Spanish", native: "Español" },
   { key: "ar", label: "Arabic", native: "العربية" },
+  { key: "ur", label: "Urdu", native: "اردو" },
 ];
 
 export function isRTLLanguage(lang: string): boolean {
-  return lang === "ar";
+  return lang === "ar" || lang === "ur";
 }
 
 export function systemLanguage(): LanguageCode {
   try {
     const locale =
       (Intl as any)?.DateTimeFormat?.().resolvedOptions?.().locale ?? "en";
-    const base = String(locale).split("-")[0].toLowerCase();
-    if (["en", "hi", "ml", "de", "es", "ar"].includes(base)) return base as LanguageCode;
+    const base = String(locale).split(/[-_]/)[0].toLowerCase();
+    if (["en", "hi", "ml", "de", "es", "ar", "ur"].includes(base)) return base as LanguageCode;
   } catch {}
   return "en";
 }
@@ -388,7 +389,71 @@ const ar: Dict = {
   "viewer.slideshow": "عرض شرائح",
 };
 
-const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar };
+const ur: Dict = {
+  "tabs.gallery": "گیلری",
+  "tabs.cloud": "کلاؤڈ",
+  "tabs.collections": "مجموعے",
+  "tabs.settings": "ترتیبات",
+  "common.search": "تصاویر تلاش کریں",
+  "common.cancel": "منسوخ کریں",
+  "common.save": "محفوظ کریں",
+  "common.delete": "حذف کریں",
+  "common.close": "بند کریں",
+  "common.done": "مکمل",
+  "common.share": "شیئر کریں",
+  "common.favorite": "پسندیدہ بنائیں",
+  "common.backup": "بیک اپ بنائیں",
+  "common.trash": "ردی کی ٹوکری",
+  "common.all": "سب",
+  "common.invert": "انتخاب الٹ دیں",
+  "common.photos": "تصاویر",
+  "common.albums": "البمز",
+  "common.favorites": "پسندیدہ",
+  "common.retry": "دوبارہ کوشش کریں",
+  "common.restore": "بحال کریں",
+  "gallery.days": "دن",
+  "gallery.months": "مہینے",
+  "gallery.years": "سال",
+  "gallery.noPhotos": "ابھی کوئی تصویر نہیں",
+  "gallery.nothingHere": "ابھی یہاں کچھ نہیں",
+  "gallery.backingUp": "بیک اپ بن رہا ہے",
+  "collections.smart": "اسمارٹ مجموعے",
+  "collections.trips": "سفر اور تقریبات",
+  "collections.yourAlbums": "آپ کے البمز",
+  "collections.bestOf": "بہترین تصاویر",
+  "collections.ask": "اپنی تصاویر کے بارے میں پوچھیں",
+  "settings.bot": "بوٹ کی ترتیب",
+  "settings.backup": "بیک اپ اور ہم وقت سازی",
+  "settings.ai": "AI تصویری تفصیل (Gemini)",
+  "settings.folders": "فولڈرز کی ہم وقت سازی",
+  "settings.appearance": "ظاہری شکل",
+  "settings.captions": "چینل کی تصویری تفصیل",
+  "settings.onDeviceAi": "آلے پر AI",
+  "settings.notifications": "اطلاعات",
+  "settings.privacy": "رازداری اور سیکیورٹی",
+  "settings.diagnostics": "تشخیص",
+  "settings.maintenance": "دیکھ بھال",
+  "settings.database": "ڈیٹابیس",
+  "settings.storage": "اسٹوریج",
+  "settings.about": "تعارف",
+  "settings.language": "زبان",
+  "lock.locked": "{app} مقفل ہے",
+  "lock.wrongPin": "غلط PIN",
+  "lock.unlock": "تالا کھولیں",
+  "viewer.save": "محفوظ کریں",
+  "viewer.info": "تفصیلات",
+  "viewer.compare": "موازنہ کریں",
+  "viewer.slideshow": "سلائیڈ شو",
+  "gallery.emptyBody": "خودکار ہم وقت سازی فعال ہو تو نئی تصاویر کا بیک اپ خود بخود بنتا ہے۔ آپ کسی بھی ایپ سے {app} میں تصاویر شیئر بھی کر سکتے ہیں۔",
+  "gallery.emptyLocalBody": "اس آلے کی تصاویر یہاں نظر آتی ہیں۔ خودکار ہم وقت سازی فعال ہو تو نئی تصاویر کا بیک اپ خود بخود بنتا ہے۔",
+  "gallery.openBackupSettings": "بیک اپ کی ترتیبات کھولیں",
+  "common.selected": "منتخب آئٹمز: {n}",
+  "common.moreActions": "انتخاب کے مزید اختیارات",
+  "common.selectAll": "سب منتخب کریں",
+  "common.clearSearch": "تلاش صاف کریں"
+};
+
+const DICTS: Record<string, Dict> = { en, hi, ml, de, es, ar, ur };
 
 export function t(key: string, lang: string, vars?: Record<string, string>): string {
   const resolved = resolveLanguage(lang);
